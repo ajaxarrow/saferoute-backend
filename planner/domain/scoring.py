@@ -90,3 +90,8 @@ def explain(best_id: str, summaries: Mapping[str, RouteSummary]) -> str:
         if avoided >= 1:
             return f"Avoids {avoided:.0f} mi of {name} weather; {extra_min} min longer than the fastest route."
     return f"Lowest overall weather risk; {extra_min} min longer than the fastest route."
+
+
+def safest_id(summaries: Mapping[str, RouteSummary], bucket_miles: float) -> str:
+    """Lowest weather risk by the ranking rules, ignoring travel time."""
+    return min(summaries, key=lambda rid: ranking_key(summaries[rid], bucket_miles)[:-1])

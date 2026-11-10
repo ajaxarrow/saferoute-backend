@@ -85,3 +85,10 @@ def test_explain_no_travel_all_routes():
 
 def test_explain_single_route():
     assert explain("a", {"a": summary()}) == "Only one route was available."
+
+
+def test_safest_id_ignores_travel_time():
+    from planner.domain.scoring import safest_id
+
+    s = {"fast": summary(severe=40, duration=100), "safe": summary(severe=0, duration=99_999)}
+    assert safest_id(s, 5) == "safe"

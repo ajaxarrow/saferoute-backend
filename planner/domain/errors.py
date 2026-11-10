@@ -23,3 +23,12 @@ class NoRouteFound(PlannerError):
 class UpstreamError(PlannerError):
     code = "upstream_unavailable"
     status = 502
+
+
+class InvalidDeparture(InvalidTrip):
+    code = "invalid_departure"
+
+
+class InvalidRequest(PlannerError):
+    code = "invalid_request"
+    status = 400
