@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from planner.domain.geometry import RouteProfile
 from planner.domain.types import LatLon, WeatherSample
 from planner.providers.base import grid_key
-from planner.services.heatmap import build_heatmap, heatmap_points
+from planner.services.heatmap import build_heatmap, heatmap_points, route_membership
 from planner.tests.fakes import FakeWeather, line, make_route
 
 DEP = datetime(2026, 11, 10, 8, tzinfo=timezone.utc)
@@ -40,3 +40,29 @@ def test_load_rules_applied():
     heavy = build_heatmap(points, forecasts, DEP, load_lb=35_000, hours=3)
     assert light.risk[0][0] == 3  # SEVERE
     assert heavy.risk[0][0] == 4  # NO_TRAVEL
+
+
+NORTH = line(LatLon(36, -110), LatLon(36, -100))
+
+
+def test_each_point_knows_which_routes_pass_through_it():
+    profiles = [profile(EAST_WEST), profile(NORTH)]
+    points = heatmap_points(profiles, spacing_miles=15)
+    membership = route_membership(profiles, points, spacing_miles=15)
+    assert len(membership) == len(points)
+    assert set(membership) == {(1,), (2,)}  # parallel routes share nothing
+    assert all(grid_key(p).lat == 35 for p, m in zip(points, membership) if m == (1,))
+
+
+def test_a_shared_stretch_belongs_to_both_routes():
+    profiles = [profile(EAST_WEST), profile(EAST_WEST)]
+    points = heatmap_points(profiles, spacing_miles=15)
+    assert set(route_membership(profiles, points, spacing_miles=15)) == {(1, 2)}
+
+
+def test_build_heatmap_carries_the_membership():
+    points = heatmap_points([profile(EAST_WEST)], spacing_miles=15)
+    forecasts = FakeWeather().hourly(points, DEP.date(), DEP.date().replace(day=14))
+    membership = [(1,)] * len(points)
+    heat = build_heatmap(points, forecasts, DEP, load_lb=10_000, hours=2, routes=membership)
+    assert heat.routes == membership

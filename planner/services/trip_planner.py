@@ -20,7 +20,7 @@ from planner.domain.simplify import simplify
 from planner.domain.types import LatLon
 from planner.providers.base import HourlyForecast, RoutingProvider, WeatherProvider, grid_key
 
-from .heatmap import Heatmap, build_heatmap, heatmap_points
+from .heatmap import Heatmap, build_heatmap, heatmap_points, route_membership
 
 GEOMETRY_TOLERANCE_MILES = 0.01
 FORECAST_DAYS_AHEAD = 4  # weather window: departure date … +4 days
@@ -103,7 +103,9 @@ class TripPlanner:
             recommended_id=best_id,
             reason=explain(best_id, summaries),
             effective_interval_miles=effective,
-            heatmap=build_heatmap(corridor, forecasts, req.departure_utc, req.load_lb),
+            heatmap=build_heatmap(
+                corridor, forecasts, req.departure_utc, req.load_lb, routes=route_membership(profiles, corridor)
+            ),
             notes=self._notes(req, effective, routes),
         )
 

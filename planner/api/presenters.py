@@ -59,5 +59,6 @@ def present_plan(plan: TripPlan) -> dict:
             "points": [_lonlat(p) for p in plan.heatmap.points],
             "hours": len(plan.heatmap.risk),
             "risk": plan.heatmap.risk,
+            "route_ids": [[f"route-{n}" for n in numbers] for numbers in plan.heatmap.routes],
         },
     }

@@ -59,7 +59,9 @@ def test_valid_request_returns_documented_shape(use_providers):
     }
     assert route["geometry"][0] == pytest.approx([LA.lon, LA.lat])  # [lon, lat]
     assert route["checkpoints"][0]["risk"] == "LOW"
-    assert set(data["heatmap"]) == {"points", "hours", "risk"}
+    assert set(data["heatmap"]) == {"points", "hours", "risk", "route_ids"}
+    assert len(data["heatmap"]["route_ids"]) == len(data["heatmap"]["points"])
+    assert set(sum(data["heatmap"]["route_ids"], [])) <= {"route-1", "route-2"}
     assert data["heatmap"]["hours"] == 49 and len(data["heatmap"]["risk"]) == 49
     assert data["recommended_route_id"] in {r["id"] for r in data["routes"]}
 
