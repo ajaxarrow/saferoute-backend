@@ -12,7 +12,7 @@ MAX_AHEAD = timedelta(days=7)
 def resolve_departure(departure_local: str, origin: LatLon, now: datetime) -> datetime:
     """Interpret a wall-clock departure ("2026-12-15T05:00") in the origin's time zone → UTC."""
     try:
-        naive = datetime.fromisoformat(departure_local)
+        naive = datetime.fromisoformat(departure_local.strip().replace("Z", "+00:00"))  # py3.10 rejects "Z"
     except ValueError:
         raise InvalidDeparture("Departure time isn't a valid date and time.") from None
     local = naive if naive.tzinfo else naive.replace(tzinfo=zone_at(origin))
