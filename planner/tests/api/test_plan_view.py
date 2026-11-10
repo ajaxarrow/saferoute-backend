@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import pytest
 from rest_framework.test import APIClient
 
-from planner.domain.errors import NoRouteFound
+from planner.domain.errors import NO_ROUTE_MESSAGE, NoRouteFound
 from planner.domain.types import LatLon
 from planner.providers import Providers
 from planner.tests.fakes import FakeRouting, FakeWeather, line, make_route
@@ -111,7 +111,7 @@ def test_rejects_interval_not_in_10_25_50(use_providers):
 
 
 def test_planner_error_maps_to_status_and_message(use_providers):
-    use_providers(routing=FakeRouting(NoRouteFound("No truck route found between these places. Check both are in the US.")))
+    use_providers(routing=FakeRouting(NoRouteFound(NO_ROUTE_MESSAGE)))
     response = post(body())
     assert response.status_code == 422
-    assert response.json() == {"error": {"code": "no_route", "message": "No truck route found between these places. Check both are in the US."}}
+    assert response.json() == {"error": {"code": "no_route", "message": NO_ROUTE_MESSAGE}}

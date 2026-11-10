@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 
 from django.conf import settings
 
-from planner.domain.errors import NoRouteFound
+from planner.domain.errors import NO_ROUTE_MESSAGE, NoRouteFound
 from planner.domain.geometry import RouteProfile, checkpoint_miles
 from planner.domain.risk import assess
 from planner.domain.scoring import (
@@ -78,7 +78,7 @@ class TripPlanner:
     def plan(self, req: TripRequest) -> TripPlan:
         raws = self._routing.routes(req.origin.location, req.destination.location, want=3)
         if not raws:
-            raise NoRouteFound("No truck route found between these places. Check both are in the US.")
+            raise NoRouteFound(NO_ROUTE_MESSAGE)
         profiles = [RouteProfile(r.coords, r.cum_time_s) for r in raws]
 
         effective = max(checkpoint_miles(p.total_miles, req.interval_miles, self._max_checkpoints)[1] for p in profiles)

@@ -10,6 +10,11 @@ class PlaceSerializer(serializers.Serializer):
     lon = serializers.FloatField(min_value=-180, max_value=180)
 
 
+class RoutePreviewRequestSerializer(serializers.Serializer):
+    origin = PlaceSerializer()
+    destination = PlaceSerializer()
+
+
 class PlanRequestSerializer(serializers.Serializer):
     origin = PlaceSerializer()
     destination = PlaceSerializer()

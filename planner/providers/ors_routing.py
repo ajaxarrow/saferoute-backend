@@ -10,7 +10,7 @@ import httpx
 from django.conf import settings
 
 from planner.domain.detours import overlap_ratio, via_candidates
-from planner.domain.errors import InvalidTrip, NoRouteFound, UpstreamError
+from planner.domain.errors import NO_ROUTE_MESSAGE, InvalidTrip, NoRouteFound, UpstreamError
 from planner.domain.geometry import haversine_miles
 from planner.domain.types import LatLon, RawRoute
 
@@ -82,7 +82,7 @@ class OrsRoutingProvider:
         except (ValueError, KeyError, TypeError):
             code = None
         if code in NO_ROUTE_CODES:
-            raise NoRouteFound("No truck route found between these places. Check both are in the US.")
+            raise NoRouteFound(NO_ROUTE_MESSAGE)
         raise UpstreamError("Routing service returned an error. Try again in a moment.")
 
     @staticmethod

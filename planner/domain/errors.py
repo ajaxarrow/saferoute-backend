@@ -15,6 +15,9 @@ class InvalidTrip(PlannerError):
     status = 400
 
 
+NO_ROUTE_MESSAGE = "No truck route found between these places. Trucks need a continuous road, so check that both places are connected by land."
+
+
 class NoRouteFound(PlannerError):
     code = "no_route"
     status = 422

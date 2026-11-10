@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from .base import RoutingProvider, WeatherProvider
+from .cached_routing import CachedRouting
 from .open_meteo import OpenMeteoProvider
 from .ors_routing import OrsRoutingProvider
 
@@ -16,6 +17,6 @@ class Providers:
 @lru_cache(maxsize=1)
 def build_providers() -> Providers:
     return Providers(
-        routing=OrsRoutingProvider(),
+        routing=CachedRouting(OrsRoutingProvider()),
         weather=OpenMeteoProvider(),
     )
