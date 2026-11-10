@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta
 from math import floor
 from typing import Protocol, Sequence
 
-from planner.domain.types import LatLon, RawRoute, WeatherSample
+from planner.domain.types import LatLon, Place, RawRoute, WeatherSample
 
 
 def grid_key(p: LatLon) -> LatLon:
@@ -47,3 +47,8 @@ class WeatherProvider(Protocol):
 class RoutingProvider(Protocol):
     def routes(self, origin: LatLon, destination: LatLon, want: int = 3) -> list[RawRoute]:
         """Up to `want` distinct truck routes, fastest first. May return fewer."""
+
+
+class GeocodingProvider(Protocol):
+    def autocomplete(self, text: str, focus: LatLon | None = None) -> list[Place]:
+        """Place suggestions for partially typed text, US only."""
