@@ -31,3 +31,12 @@ class RiskAssessment:
     rain: RiskLevel
     snow: RiskLevel
     drivers: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class RawRoute:
+    """A route as returned by a routing provider, before any weather is applied."""
+
+    coords: tuple[LatLon, ...]
+    cum_time_s: tuple[float, ...]  # elapsed seconds at each coord; same length as coords
+    summary: str  # e.g. "via I-80 and I-76"

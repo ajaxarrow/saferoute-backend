@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-105.0, 40.0], [-105.0, 40.1], [-105.0, 40.2], [-104.9, 40.2], [-104.9, 40.3]]
+      },
+      "properties": {
+        "segments": [
+          {
+            "distance": 30000,
+            "duration": 2400,
+            "steps": [
+              {"distance": 11000, "duration": 600, "name": "I-25", "way_points": [0, 1]},
+              {"distance": 12000, "duration": 1200, "name": "I-25", "way_points": [1, 3]},
+              {"distance": 7000, "duration": 600, "name": "US-36", "way_points": [3, 4]},
+              {"distance": 0, "duration": 0, "name": "-", "way_points": [4, 4]}
+            ]
+          }
+        ],
+        "summary": {"distance": 30000, "duration": 2400}
+      }
+    }
+  ]
+}
