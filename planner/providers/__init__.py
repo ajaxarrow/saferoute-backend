@@ -2,9 +2,8 @@
 from dataclasses import dataclass
 from functools import lru_cache
 
-from .base import GeocodingProvider, RoutingProvider, WeatherProvider
+from .base import RoutingProvider, WeatherProvider
 from .open_meteo import OpenMeteoProvider
-from .ors_geocoding import OrsGeocodingProvider
 from .ors_routing import OrsRoutingProvider
 
 
@@ -12,7 +11,6 @@ from .ors_routing import OrsRoutingProvider
 class Providers:
     routing: RoutingProvider
     weather: WeatherProvider
-    geocoding: GeocodingProvider
 
 
 @lru_cache(maxsize=1)
@@ -20,5 +18,4 @@ def build_providers() -> Providers:
     return Providers(
         routing=OrsRoutingProvider(),
         weather=OpenMeteoProvider(),
-        geocoding=OrsGeocodingProvider(),
     )

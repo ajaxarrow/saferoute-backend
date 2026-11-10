@@ -22,7 +22,7 @@ def two_routes():
 @pytest.fixture
 def use_providers(monkeypatch):
     def install(routing=None, weather=None):
-        providers = Providers(routing=routing or FakeRouting(two_routes()), weather=weather or FakeWeather(), geocoding=None)
+        providers = Providers(routing=routing or FakeRouting(two_routes()), weather=weather or FakeWeather())
         monkeypatch.setattr("planner.api.plan.build_providers", lambda: providers)
         monkeypatch.setattr("planner.api.plan.utc_now", lambda: NOW)
 

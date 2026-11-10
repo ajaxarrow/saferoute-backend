@@ -40,11 +40,3 @@ class RawRoute:
     coords: tuple[LatLon, ...]
     cum_time_s: tuple[float, ...]  # elapsed seconds at each coord; same length as coords
     summary: str  # e.g. "via I-80 and I-76"
-
-
-@dataclass(frozen=True)
-class Place:
-    label: str  # full display string, e.g. "Denver, CO, USA"
-    name: str  # short name, e.g. "Denver"
-    region: str  # state, e.g. "CO"
-    location: LatLon
