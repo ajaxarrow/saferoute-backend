@@ -1,4 +1,5 @@
 """Open-Meteo hourly forecast provider (free, no API key)."""
+import logging
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from typing import Sequence
@@ -11,6 +12,8 @@ from planner.domain.errors import UpstreamError
 from planner.domain.types import LatLon
 
 from .base import HourlyForecast, grid_key
+
+logger = logging.getLogger(__name__)
 
 URL = "https://api.open-meteo.com/v1/forecast"
 CHUNK_SIZE = 100
@@ -74,6 +77,9 @@ class OpenMeteoProvider:
                 return response.json()
             except httpx.HTTPError as exc:
                 last = exc
+        reply = getattr(last, "response", None)
+        # The reply says why (e.g. rate limit); without it the host's logs show only a bare 502.
+        logger.warning("Open-Meteo failed: %s", f"{reply.status_code} {reply.text[:300]}" if reply is not None else repr(last))
         raise UpstreamError("Weather service is unavailable. Try again in a moment.") from last
 
     @staticmethod
