@@ -9,7 +9,7 @@ from planner.domain.errors import InvalidTrip, NoRouteFound, UpstreamError
 from planner.domain.types import LatLon
 from planner.providers.ors_routing import OrsRoutingProvider
 
-URL = "https://api.openrouteservice.org/v2/directions/driving-hgv/geojson"
+URL = "https://api.heigit.org/openrouteservice/v2/directions/driving-hgv/geojson"
 FIXTURE = json.loads((Path(__file__).parent.parent / "fixtures" / "ors_directions.json").read_text())
 
 LA, DENVER = LatLon(34.05, -118.24), LatLon(39.74, -104.99)

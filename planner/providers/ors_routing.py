@@ -14,7 +14,7 @@ from planner.domain.errors import NO_ROUTE_MESSAGE, InvalidTrip, NoRouteFound, U
 from planner.domain.geometry import haversine_miles
 from planner.domain.types import LatLon, RawRoute
 
-BASE_URL = "https://api.openrouteservice.org"
+BASE_URL = "https://api.heigit.org/openrouteservice"
 DIRECTIONS_PATH = "/v2/directions/driving-hgv/geojson"
 NATIVE_ALTERNATIVES_MAX_MILES = 60  # ORS public cap is 100 km (~62 mi)
 MAX_DETOUR_CALLS = 4
